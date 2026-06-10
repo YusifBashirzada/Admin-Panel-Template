@@ -1,0 +1,50 @@
+@model Tool
+
+<div class="row">
+    <div class="col-md-8 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Product Details: @Model.Title</h4>
+                <hr />
+
+                <div class="form-group">
+                    <label class="font-weight-bold">Product Images:</label>
+                    <div class="d-flex flex-wrap gap-3 mt-2">
+                        @if (Model.Image is not null)
+                        {
+                        <div class="text-center p-2 border rounded bg-light" style="width: 120px;">
+                            <img style="width:100px; height:100px; object-fit:cover;" src="~/assets/images/@Model.Image"
+                                alt="Tool Image" />
+
+                        </div>
+                        }
+                        else
+                        {
+                        <p class="text-muted">No images found for this tool.</p>
+                        }
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="mt-4">
+                    <p><strong>ID:</strong> @Model.Id</p>
+                    <p><strong>Tool Title:</strong> @Model.Title</p>
+                </div>
+
+                <hr />
+
+                <div class="form-group">
+                    <label class="font-weight-bold">Description:</label>
+                    <p class="bg-light p-3 border rounded">@Model.Description</p>
+                </div>
+
+                <div class="mt-4">
+                    <a asp-action="Update" asp-route-id="@Model.Id" class="btn btn-warning text-white">Update</a>
+                    <a asp-action="Index" class="btn btn-light">Back</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

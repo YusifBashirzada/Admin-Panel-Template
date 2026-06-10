@@ -1,0 +1,26 @@
+<!-- add top -->
+<link rel="stylesheet" href="~/lrcss/custom.css" />
+
+<div class="d-flex justify-content-between gap-4">
+    <div class="custom-account-dropdown">
+        @if (User.Identity.IsAuthenticated)
+        {
+        <button class="account-dropdown-btn">
+            @User.Identity.Name <span class="arrow-icon">▼</span>
+        </button>
+        <div class="account-dropdown-content">
+            <a asp-controller="Account" asp-action="Logout" class="dropdown-link-item">Logout</a>
+        </div>
+        }
+        else
+        {
+        <button class="account-dropdown-btn">
+            My Account <span class="arrow-icon">▼</span>
+        </button>
+        <div class="account-dropdown-content">
+            <a asp-controller="Account" asp-action="Login" class="dropdown-link-item">Login</a>
+            <a asp-controller="Account" asp-action="Register" class="dropdown-link-item">Register</a>
+        </div>
+        }
+    </div>
+</div>

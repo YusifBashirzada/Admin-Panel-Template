@@ -1,0 +1,60 @@
+@model RegisterVM
+
+@{
+ViewData["IsLoginPage"] = true;
+}
+
+<link rel="stylesheet" href="~/lrcss/register.css" />
+
+<div class="auth-page-section">
+    <div class="login-card-container register-wide-card">
+        <h4 class="login-card-title">Register</h4>
+
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="login-form-group-row">
+                <div class="login-form-group">
+                    <label asp-for="Name">Name</label>
+                    <input asp-for="Name" placeholder="Name" class="login-input-field" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="login-form-group">
+                    <label asp-for="Surname">Surname</label>
+                    <input asp-for="Surname" placeholder="Surname" class="login-input-field" />
+                    <span asp-validation-for="Surname" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="login-form-group">
+                <label asp-for="Username">Username</label>
+                <input asp-for="Username" placeholder="Username" class="login-input-field" />
+                <span asp-validation-for="Username" class="text-danger"></span>
+            </div>
+
+            <div class="login-form-group">
+                <label asp-for="Email">Email</label>
+                <input asp-for="Email" placeholder="Email" class="login-input-field" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="login-form-group-row">
+                <div class="login-form-group">
+                    <label asp-for="Password">Password</label>
+                    <input type="password" asp-for="Password" placeholder="Password" class="login-input-field" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+                <div class="login-form-group">
+                    <label asp-for="ConfirmPassword">Confirm Password</label>
+                    <input type="password" asp-for="ConfirmPassword" placeholder="Confirm Password"
+                        class="login-input-field" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+            </div>
+
+            <button type="submit" class="login-submit-btn">
+                Register
+            </button>
+        </form>
+    </div>
+</div>

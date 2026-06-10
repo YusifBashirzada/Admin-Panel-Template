@@ -1,0 +1,32 @@
+@using Onix_Digital.Areas.AdminPanel.ViewModels
+@model ToolCreateVM;
+
+<div class="row">
+    <div class="col-md-6 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Create </h4>
+                <form asp-controller="" asp-action="create" class="forms-sample" method="post"
+                    enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="name">Image</label>
+                        <input asp-for="Photo" class="form-control" accept="image/*">
+                        <span asp-validation-for="Photo" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="Title">Tool Title</label>
+                        <input asp-for="Title" class="form-control" placeholder="Enter Tool Title">
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="name">Description</label>
+                        <textarea asp-for="Description" class="form-control" placeholder="Description"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary me-2">Submit</button>
+                    <a asp-controller="" asp-action="index" class="btn btn-light">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

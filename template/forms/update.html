@@ -1,0 +1,34 @@
+@using Onix_Digital.Areas.AdminPanel.ViewModels
+@model ToolUpdateVM;
+
+<div class="row">
+    <div class="col-md-6 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Update Tool</h4>
+                <form class="forms-sample" method="post" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <img style="width:70px; height:70px" src="~/assets/images/@Model.Image" alt="Alternate Text" />
+                    </div>
+                    <div class="form-group">
+                        <label for="name">Image</label>
+                        <input asp-for="Photo" class="form-control" placeholder="Image" accept="image/*">
+                        <span asp-validation-for="Photo" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="name">Tool Title</label>
+                        <input asp-for="Title" class="form-control" placeholder="Title">
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="name">Description</label>
+                        <textarea asp-for="Description" class="form-control" placeholder="Description"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary me-2">Submit</button>
+                    <a asp-action="index" class="btn btn-light">Back</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
